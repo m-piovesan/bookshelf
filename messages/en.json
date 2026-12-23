@@ -1,0 +1,189 @@
+{
+  "metadata": {
+    "siteName": "Matheus — Bookshelf Portfolio",
+    "title": "Matheus — Interactive Bookshelf Portfolio",
+    "description": "Personal web developer portfolio presented as a cozy wooden bookshelf."
+  },
+  "languageSwitcher": {
+    "navLabel": "Language selection",
+    "switchTo": "Switch language to {language}",
+    "locales": {
+      "pt-BR": {
+        "short": "PT",
+        "name": "Português (Brasil)"
+      },
+      "en": {
+        "short": "EN",
+        "name": "English"
+      },
+      "es": {
+        "short": "ES",
+        "name": "Español"
+      }
+    }
+  },
+  "shelf": {
+    "regionLabel": "Matheus's portfolio bookshelf",
+    "ownerPlate": "Matheus — Library",
+    "pickBookHint": "Pick a book",
+    "openBookLabel": "Open book: {title}"
+  },
+  "openBook": {
+    "closeLabel": "Close book",
+    "leftPageLabel": "Left page",
+    "rightPageLabel": "Right page",
+    "openedAnnouncement": "Opened book: {title}",
+    "closedAnnouncement": "Returned book to the shelf"
+  },
+  "books": {
+    "about": {
+      "title": "About Me & Contact",
+      "left": {
+        "chapter": "Chapter I",
+        "heading": "Matheus",
+        "role": "Front-End Web Developer",
+        "photoPlaceholder": "TODO: Add portrait photo",
+        "bio": "TODO: Add a short personal bio introducing your background, focus areas, and what you enjoy building.",
+        "locationLabel": "Location",
+        "locationValue": "TODO: Add city / state, Brazil",
+        "languagesLabel": "Languages",
+        "languagesValue": "TODO: Add languages and proficiency (e.g., Portuguese, English, Spanish)"
+      },
+      "right": {
+        "heading": "Get in Touch",
+        "intro": "Feel free to reach out for opportunities, collaborations, or a quick chat.",
+        "emailLabel": "Email",
+        "emailValue": "TODO: Add email address",
+        "githubLabel": "GitHub",
+        "githubValue": "TODO: Add GitHub profile URL",
+        "linkedinLabel": "LinkedIn",
+        "linkedinValue": "TODO: Add LinkedIn profile URL",
+        "resumeHeading": "Résumé",
+        "resumeButton": "Download Résumé (PDF)",
+        "resumeTodo": "TODO: Attach localized résumé PDF"
+      }
+    },
+    "education": {
+      "title": "Education",
+      "left": {
+        "chapter": "Higher Education",
+        "degree": "B.Sc. in Computer Science",
+        "institution": "UFPR — Federal University of Paraná",
+        "period": "TODO: Add start – expected graduation",
+        "summary": "TODO: Add coursework highlights, research, clubs, or academic projects at UFPR.",
+        "highlightsLabel": "Highlights",
+        "highlight1": "TODO: Add highlight or key subject #1",
+        "highlight2": "TODO: Add highlight or key subject #2"
+      },
+      "right": {
+        "chapter": "Technical Education",
+        "degree": "Technical High School in Informatics",
+        "institution": "IFC — Instituto Federal Catarinense",
+        "period": "TODO: Add start – graduation year",
+        "summary": "TODO: Add technical training highlights, final project, or foundational skills learned at IFC.",
+        "highlightsLabel": "Highlights",
+        "highlight1": "TODO: Add highlight or project #1",
+        "highlight2": "TODO: Add highlight or project #2"
+      }
+    },
+    "experience": {
+      "title": "Professional Experience",
+      "left": {
+        "chapter": "Current Role",
+        "role": "Front-End Developer",
+        "company": "G&S Agro Informática",
+        "period": "TODO: Add start date – Present",
+        "summary": "TODO: Describe your current responsibilities, main products, and stack at G&S Agro Informática.",
+        "highlightsLabel": "Key Contributions",
+        "highlight1": "TODO: Add contribution or achievement #1",
+        "highlight2": "TODO: Add contribution or achievement #2"
+      },
+      "right": {
+        "chapter": "Previous Roles",
+        "mindtech": {
+          "company": "Mindtech",
+          "role": "TODO: Add role title",
+          "period": "TODO: Add period",
+          "summary": "TODO: Add a brief description of your work at Mindtech."
+        },
+        "bellosoft": {
+          "company": "Bellosoft",
+          "role": "TODO: Add role title",
+          "period": "TODO: Add period",
+          "summary": "TODO: Add a brief description of your work at Bellosoft."
+        },
+        "united": {
+          "company": "United Idiomas",
+          "role": "TODO: Add role title",
+          "period": "TODO: Add period",
+          "summary": "TODO: Add a brief description of your work at United Idiomas."
+        }
+      }
+    },
+    "projects": {
+      "title": "Projects & Skills",
+      "left": {
+        "chapter": "Featured Work",
+        "heading": "Selected Projects",
+        "stackLabel": "Stack",
+        "linksLabel": "Links",
+        "project1": {
+          "name": "TODO: Project 1 Name",
+          "description": "TODO: Add a concise description of what this project solves and your role.",
+          "stack": "TODO: Add technologies used",
+          "links": "TODO: Add live demo & repository URLs"
+        },
+        "project2": {
+          "name": "TODO: Project 2 Name",
+          "description": "TODO: Add a concise description of what this project solves and your role.",
+          "stack": "TODO: Add technologies used",
+          "links": "TODO: Add live demo & repository URLs"
+        },
+        "project3": {
+          "name": "TODO: Project 3 Name",
+          "description": "TODO: Add a concise description of what this project solves and your role.",
+          "stack": "TODO: Add technologies used",
+          "links": "TODO: Add live demo & repository URLs"
+        }
+      },
+      "right": {
+        "chapter": "Toolbox",
+        "heading": "Skills by Category",
+        "frontendLabel": "Front-End & UI",
+        "frontendItems": "TODO: Add frameworks, libraries & UI tools",
+        "languagesLabel": "Languages",
+        "languagesItems": "TODO: Add programming languages",
+        "backendDataLabel": "Back-End & Data",
+        "backendDataItems": "TODO: Add APIs, databases & back-end tools",
+        "workflowLabel": "Tools & Workflow",
+        "workflowItems": "TODO: Add Git, testing, CI/CD & design tools"
+      }
+    },
+    "fun": {
+      "title": "Off the Record",
+      "left": {
+        "chapter": "Chapter V",
+        "heading": "Hobbies & Curiosities",
+        "intro": "A few things outside the code editor.",
+        "hobby1Title": "TODO: Hobby #1",
+        "hobby1Body": "TODO: Add a short note about a favorite hobby or interest.",
+        "hobby2Title": "TODO: Hobby #2",
+        "hobby2Body": "TODO: Add another hobby, game, sport, or book you enjoy.",
+        "curiosityTitle": "Fun Fact",
+        "curiosityBody": "TODO: Add a personal curiosity or unexpected fact."
+      },
+      "right": {
+        "chapter": "Library Slip",
+        "heading": "Date Due Card",
+        "cardSubtitle": "Ex Libris — Matheus's Study",
+        "stampButton": "Stamp this book",
+        "resetButton": "Clear card",
+        "stampedBadge": "CHECKED OUT",
+        "stampCount": "{count, plural, =0 {No stamps yet} one {Stamped 1 time} other {Stamped # times}}",
+        "note1": "Thanks for visiting the shelf! Feel free to leave a stamp.",
+        "note2": "You found the secret library slip — TODO: add your own easter egg message.",
+        "note3": "Every great portfolio deserves a cozy corner and a good cup of coffee."
+      }
+    }
+  }
+}

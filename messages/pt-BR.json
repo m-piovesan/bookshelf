@@ -1,0 +1,189 @@
+{
+  "metadata": {
+    "siteName": "Matheus — Portfólio Estante",
+    "title": "Matheus — Portfólio Estante Interativa",
+    "description": "Portfólio pessoal de desenvolvedor web apresentado como uma aconchegante estante de madeira."
+  },
+  "languageSwitcher": {
+    "navLabel": "Seleção de idioma",
+    "switchTo": "Mudar idioma para {language}",
+    "locales": {
+      "pt-BR": {
+        "short": "PT",
+        "name": "Português (Brasil)"
+      },
+      "en": {
+        "short": "EN",
+        "name": "English"
+      },
+      "es": {
+        "short": "ES",
+        "name": "Español"
+      }
+    }
+  },
+  "shelf": {
+    "regionLabel": "Estante de portfólio do Matheus",
+    "ownerPlate": "Matheus — Biblioteca",
+    "pickBookHint": "Escolha um livro",
+    "openBookLabel": "Abrir livro: {title}"
+  },
+  "openBook": {
+    "closeLabel": "Fechar livro",
+    "leftPageLabel": "Página esquerda",
+    "rightPageLabel": "Página direita",
+    "openedAnnouncement": "Livro aberto: {title}",
+    "closedAnnouncement": "Livro devolvido à estante"
+  },
+  "books": {
+    "about": {
+      "title": "Sobre Mim e Contato",
+      "left": {
+        "chapter": "Capítulo I",
+        "heading": "Matheus",
+        "role": "Desenvolvedor Web Front-End",
+        "photoPlaceholder": "TODO: Adicionar foto de perfil",
+        "bio": "TODO: Adicionar uma bio curta apresentando sua trajetória, foco e o que gosta de construir.",
+        "locationLabel": "Localização",
+        "locationValue": "TODO: Adicionar cidade / estado, Brasil",
+        "languagesLabel": "Idiomas",
+        "languagesValue": "TODO: Adicionar idiomas e níveis (ex.: Português, Inglês, Espanhol)"
+      },
+      "right": {
+        "heading": "Contato",
+        "intro": "Fique à vontade para entrar em contato para oportunidades, colaborações ou uma conversa.",
+        "emailLabel": "E-mail",
+        "emailValue": "TODO: Adicionar endereço de e-mail",
+        "githubLabel": "GitHub",
+        "githubValue": "TODO: Adicionar link do perfil no GitHub",
+        "linkedinLabel": "LinkedIn",
+        "linkedinValue": "TODO: Adicionar link do perfil no LinkedIn",
+        "resumeHeading": "Currículo",
+        "resumeButton": "Baixar Currículo (PDF)",
+        "resumeTodo": "TODO: Anexar currículo em PDF"
+      }
+    },
+    "education": {
+      "title": "Formação",
+      "left": {
+        "chapter": "Ensino Superior",
+        "degree": "Bacharelado em Ciência da Computação",
+        "institution": "UFPR — Universidade Federal do Paraná",
+        "period": "TODO: Adicionar início – previsão de conclusão",
+        "summary": "TODO: Adicionar destaques do curso, iniciação científica, ligas ou projetos acadêmicos na UFPR.",
+        "highlightsLabel": "Destaques",
+        "highlight1": "TODO: Adicionar destaque ou disciplina #1",
+        "highlight2": "TODO: Adicionar destaque ou disciplina #2"
+      },
+      "right": {
+        "chapter": "Ensino Técnico",
+        "degree": "Ensino Médio Técnico em Informática",
+        "institution": "IFC — Instituto Federal Catarinense",
+        "period": "TODO: Adicionar início – ano de conclusão",
+        "summary": "TODO: Adicionar destaques da formação técnica, projeto final ou bases aprendidas no IFC.",
+        "highlightsLabel": "Destaques",
+        "highlight1": "TODO: Adicionar destaque ou projeto #1",
+        "highlight2": "TODO: Adicionar destaque ou projeto #2"
+      }
+    },
+    "experience": {
+      "title": "Experiência Profissional",
+      "left": {
+        "chapter": "Cargo Atual",
+        "role": "Desenvolvedor Front-End",
+        "company": "G&S Agro Informática",
+        "period": "TODO: Adicionar data de início – Atual",
+        "summary": "TODO: Descrever suas responsabilidades atuais, principais produtos e stack na G&S Agro Informática.",
+        "highlightsLabel": "Principais Contribuições",
+        "highlight1": "TODO: Adicionar contribuição ou conquista #1",
+        "highlight2": "TODO: Adicionar contribuição ou conquista #2"
+      },
+      "right": {
+        "chapter": "Experiências Anteriores",
+        "mindtech": {
+          "company": "Mindtech",
+          "role": "TODO: Adicionar cargo",
+          "period": "TODO: Adicionar período",
+          "summary": "TODO: Adicionar uma breve descrição do seu trabalho na Mindtech."
+        },
+        "bellosoft": {
+          "company": "Bellosoft",
+          "role": "TODO: Adicionar cargo",
+          "period": "TODO: Adicionar período",
+          "summary": "TODO: Adicionar uma breve descrição do seu trabalho na Bellosoft."
+        },
+        "united": {
+          "company": "United Idiomas",
+          "role": "TODO: Adicionar cargo",
+          "period": "TODO: Adicionar período",
+          "summary": "TODO: Adicionar uma breve descrição do seu trabalho na United Idiomas."
+        }
+      }
+    },
+    "projects": {
+      "title": "Projetos e Habilidades",
+      "left": {
+        "chapter": "Destaques",
+        "heading": "Projetos Selecionados",
+        "stackLabel": "Stack",
+        "linksLabel": "Links",
+        "project1": {
+          "name": "TODO: Nome do Projeto 1",
+          "description": "TODO: Adicionar uma descrição concisa do que o projeto resolve e qual foi seu papel.",
+          "stack": "TODO: Adicionar tecnologias utilizadas",
+          "links": "TODO: Adicionar links da demo e do repositório"
+        },
+        "project2": {
+          "name": "TODO: Nome do Projeto 2",
+          "description": "TODO: Adicionar uma descrição concisa do que o projeto resolve e qual foi seu papel.",
+          "stack": "TODO: Adicionar tecnologias utilizadas",
+          "links": "TODO: Adicionar links da demo e do repositório"
+        },
+        "project3": {
+          "name": "TODO: Nome do Projeto 3",
+          "description": "TODO: Adicionar uma descrição concisa do que o projeto resolve e qual foi seu papel.",
+          "stack": "TODO: Adicionar tecnologias utilizadas",
+          "links": "TODO: Adicionar links da demo e do repositório"
+        }
+      },
+      "right": {
+        "chapter": "Ferramentas",
+        "heading": "Habilidades por Categoria",
+        "frontendLabel": "Front-End e UI",
+        "frontendItems": "TODO: Adicionar frameworks, bibliotecas e ferramentas de UI",
+        "languagesLabel": "Linguagens",
+        "languagesItems": "TODO: Adicionar linguagens de programação",
+        "backendDataLabel": "Back-End e Dados",
+        "backendDataItems": "TODO: Adicionar APIs, bancos de dados e ferramentas de back-end",
+        "workflowLabel": "Ferramentas e Fluxo",
+        "workflowItems": "TODO: Adicionar Git, testes, CI/CD e ferramentas de design"
+      }
+    },
+    "fun": {
+      "title": "Fora dos Autos",
+      "left": {
+        "chapter": "Capítulo V",
+        "heading": "Hobbies e Curiosidades",
+        "intro": "Algumas coisas fora do editor de código.",
+        "hobby1Title": "TODO: Hobby #1",
+        "hobby1Body": "TODO: Adicionar uma breve nota sobre um hobby ou interesse favorito.",
+        "hobby2Title": "TODO: Hobby #2",
+        "hobby2Body": "TODO: Adicionar outro hobby, jogo, esporte ou livro que você curte.",
+        "curiosityTitle": "Curiosidade",
+        "curiosityBody": "TODO: Adicionar uma curiosidade pessoal ou fato inesperado."
+      },
+      "right": {
+        "chapter": "Cartão da Biblioteca",
+        "heading": "Ficha de Empréstimo",
+        "cardSubtitle": "Ex Libris — Estante do Matheus",
+        "stampButton": "Carimbar este livro",
+        "resetButton": "Limpar ficha",
+        "stampedBadge": "EMPRESTADO",
+        "stampCount": "{count, plural, =0 {Nenhum carimbo ainda} one {Carimbado 1 vez} other {Carimbado # vezes}}",
+        "note1": "Obrigado por visitar a estante! Fique à vontade para deixar um carimbo.",
+        "note2": "Você achou a ficha secreta da biblioteca — TODO: adicione sua mensagem pessoal.",
+        "note3": "Todo bom portfólio merece um cantinho aconchegante e um bom café."
+      }
+    }
+  }
+}

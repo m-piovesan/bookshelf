@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-walnut: #3b2418;
+  --color-oak: #8a5a34;
+  --color-lamp-amber: #e3a857;
+  --color-paper: #efe3c8;
+  --color-ink: #2a1e17;
+
+  --color-book-green: #1f4d3a;
+  --color-book-oxblood: #6e2326;
+  --color-book-navy: #1e2f4f;
+  --color-book-mustard: #b8862b;
+  --color-book-plum: #4b2d47;
+
+  --font-display: var(--font-playfair-display), Georgia, serif;
+  --font-body: var(--font-source-serif-4), Georgia, serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #21130c;
+  color: var(--color-paper);
+  font-family: var(--font-body);
+}
+
+/* Cozy wooden library surface textures (pure CSS gradients, zero extra requests) */
+.wood-walnut {
+  background-color: #3b2418;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 214, 165, 0.03) 0px,
+      rgba(255, 214, 165, 0.03) 2px,
+      transparent 2px,
+      transparent 9px,
+      rgba(15, 7, 3, 0.08) 9px,
+      rgba(15, 7, 3, 0.08) 12px
+    ),
+    linear-gradient(180deg, #4b2f20 0%, #3b2418 52%, #2b1910 100%);
+}
+
+.wood-plank {
+  background-color: #6b4326;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 224, 180, 0.04) 0px,
+      rgba(255, 224, 180, 0.04) 1px,
+      transparent 1px,
+      transparent 5px,
+      rgba(20, 9, 4, 0.1) 5px,
+      rgba(20, 9, 4, 0.1) 7px
+    ),
+    linear-gradient(
+      180deg,
+      #9a673d 0%,
+      #8a5a34 14%,
+      #633d21 38%,
+      #452817 100%
+    );
+}
+
+.wood-recess {
+  background-color: #1c100a;
+  background-image:
+    radial-gradient(
+      ellipse 78% 58% at 50% 0%,
+      rgba(227, 168, 87, 0.17) 0%,
+      rgba(138, 90, 52, 0.07) 42%,
+      rgba(18, 9, 5, 0.65) 100%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 220, 175, 0.015) 0px,
+      rgba(255, 220, 175, 0.015) 3px,
+      transparent 3px,
+      transparent 22px
+    );
+}
+
+/* Book spine vertical typography (facing left / reading bottom-to-top) */
+.spine-title {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+}
+
+/* Responsive book spine width driven by CSS custom properties */
+.book-spine-width {
+  width: var(--book-width-mobile);
+}
+
+@media (min-width: 640px) {
+  .book-spine-width {
+    width: var(--book-width-desktop);
+  }
+}
+
+/* Subtle cloth weave overlay for cloth/linen covers */
+.book-cloth-weave {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.05) 0px,
+      rgba(0, 0, 0, 0.05) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+/* Warm library paper texture & center spread gutter shadows */
+.book-paper {
+  background-color: #efe3c8;
+  background-image:
+    radial-gradient(
+      ellipse 90% 80% at 50% 45%,
+      rgba(255, 251, 240, 0.45) 0%,
+      rgba(219, 198, 161, 0.22) 70%,
+      rgba(176, 146, 102, 0.25) 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(42, 30, 23, 0.014) 0px,
+      rgba(42, 30, 23, 0.014) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  color: #2a1e17;
+}
+
+.book-gutter-left {
+  background: linear-gradient(
+    90deg,
+    transparent 76%,
+    rgba(42, 30, 23, 0.08) 90%,
+    rgba(42, 30, 23, 0.24) 100%
+  );
+}
+
+.book-gutter-right {
+  background: linear-gradient(
+    270deg,
+    transparent 76%,
+    rgba(42, 30, 23, 0.08) 90%,
+    rgba(42, 30, 23, 0.24) 100%
+  );
+}
