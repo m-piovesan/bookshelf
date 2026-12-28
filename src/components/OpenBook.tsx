@@ -55,8 +55,8 @@ function getViewportGeometry(
   const bookDepth = slot
     ? Math.max(44, slot.width / slotScale)
     : Math.max(64, bookDefaultSpine(halfW));
-  // Open pages sit at local z = +bookDepth/2, so ending at -bookDepth/2 keeps open text crisp at z = 0
-  const openZ = -bookDepth / 2;
+  // Both open pages sit at local z = +(bookDepth/2 - 1), so ending at -(bookDepth/2 - 1) keeps both pages crisp at world z = 0
+  const openZ = -(bookDepth / 2 - 1);
 
   return {
     isMobile,
@@ -445,13 +445,13 @@ export function OpenBook({
       aria-labelledby={titleId}
       className="fixed inset-0 z-40 flex items-center justify-center px-3 pt-16 pb-4 md:p-6"
     >
-      {/* Dimmed backdrop — click outside to close */}
+      {/* Dimmed backdrop — click outside to close (isolated behind 3D stage) */}
       <div
         data-backdrop=""
         onClick={() => {
           if (phase === "open") handleClose();
         }}
-        className="absolute inset-0 bg-black/72 backdrop-blur-[2px]"
+        className="absolute inset-0 z-0 bg-black/72 backdrop-blur-[2px]"
       />
 
       {useSimpleDialog ? (
@@ -540,7 +540,7 @@ export function OpenBook({
         /* Desktop/Tablet 3D hinged two-page spread */
         <div
           style={{ perspective: "2200px" }}
-          className="pointer-events-none relative z-10 flex items-center justify-center"
+          className="pointer-events-none relative z-10 isolate flex items-center justify-center"
         >
           <div
             data-book-assembly=""
@@ -549,7 +549,9 @@ export function OpenBook({
               height: `${geometry.spreadH}px`,
               transformStyle: "preserve-3d",
             }}
-            className="pointer-events-auto relative will-change-transform"
+            className={`pointer-events-auto relative ${
+              phase !== "open" ? "will-change-transform" : ""
+            }`}
           >
             {/* 3D Spine on the left edge (faces viewer when rotated 90deg) */}
             <div
@@ -612,11 +614,11 @@ export function OpenBook({
               className="pointer-events-none absolute inset-x-1 right-2 bottom-1.5 shadow-[inset_0_0_12px_rgba(42,30,23,0.32)]"
             />
 
-            {/* Right page surface sitting flush atop the page block (just behind front cover) */}
+            {/* Right page surface sitting flush atop the page block (world z = 0 when open) */}
             <div
               style={{
                 backgroundColor: book.shadeColor,
-                transform: `translateZ(${halfDepth - 3}px)`,
+                transform: `translateZ(${halfDepth - 1}px)`,
               }}
               className="absolute inset-0 rounded-r-md p-2 pl-0 shadow-[0_30px_65px_rgba(0,0,0,0.55)]"
             >
@@ -670,86 +672,6 @@ export function OpenBook({
               </section>
             </div>
 
-            {/* 3D Turning Paper Leaf (renders only while flipping between spreads) */}
-            {pageTurn ? (
-              <div
-                aria-hidden="true"
-                style={{
-                  transformStyle: "preserve-3d",
-                  transform: `translateZ(${halfDepth + 1}px)`,
-                }}
-                className="pointer-events-none absolute inset-0"
-              >
-                <motion.div
-                  key={`${pageTurn.from}-${pageTurn.to}`}
-                  initial={{
-                    rotateY: pageTurn.direction === "next" ? 0 : -180,
-                  }}
-                  animate={{
-                    rotateY: pageTurn.direction === "next" ? -180 : 0,
-                  }}
-                  transition={{
-                    duration: 0.85,
-                    ease: [0.42, 0, 0.2, 1],
-                  }}
-                  onAnimationComplete={() => {
-                    setSpreadIndex(pageTurn.to);
-                    setPageTurn(null);
-                  }}
-                  style={{
-                    transformOrigin: "left center",
-                    transformStyle: "preserve-3d",
-                  }}
-                  className="absolute inset-0 will-change-transform"
-                >
-                  {/* Front of turning leaf (right-side page) */}
-                  <div
-                    style={{ backfaceVisibility: "hidden" }}
-                    className="absolute inset-0 p-2 pl-0"
-                  >
-                    <div className="book-paper relative flex h-full w-full flex-col overflow-hidden rounded-r-[3px] px-8 pt-7 pb-5 pl-10 shadow-[inset_10px_0_20px_rgba(42,30,23,0.18),0_12px_28px_rgba(0,0,0,0.28)]">
-                      <div className="book-gutter-right pointer-events-none absolute inset-y-0 left-0 w-10" />
-                      <div className="relative z-10 min-h-0 flex-1 overflow-hidden">
-                        <BookSpreadPage
-                          bookId={book.id}
-                          spreadIndex={
-                            pageTurn.direction === "next"
-                              ? pageTurn.from
-                              : pageTurn.to
-                          }
-                          side="right"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Back of turning leaf (left-side page) */}
-                  <div
-                    style={{
-                      backfaceVisibility: "hidden",
-                      transform: "rotateY(180deg)",
-                    }}
-                    className="absolute inset-0 p-2 pr-0"
-                  >
-                    <div className="book-paper relative flex h-full w-full flex-col overflow-hidden rounded-l-[3px] px-8 pt-7 pb-5 pr-10 shadow-[inset_-10px_0_20px_rgba(42,30,23,0.18),0_12px_28px_rgba(0,0,0,0.28)]">
-                      <div className="book-gutter-left pointer-events-none absolute inset-y-0 right-0 w-10" />
-                      <div className="relative z-10 min-h-0 flex-1 overflow-hidden">
-                        <BookSpreadPage
-                          bookId={book.id}
-                          spreadIndex={
-                            pageTurn.direction === "next"
-                              ? pageTurn.to
-                              : pageTurn.from
-                          }
-                          side="left"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              </div>
-            ) : null}
-
             {/* Front cover Z-plane wrapper (keeps hinge permanently at +halfDepth while Motion animates rotateY) */}
             <div
               style={{
@@ -765,13 +687,16 @@ export function OpenBook({
                   transformOrigin: "left center",
                   transformStyle: "preserve-3d",
                 }}
-                className="pointer-events-none absolute inset-0 will-change-transform"
+                className={`pointer-events-none absolute inset-0 ${
+                  phase !== "open" ? "will-change-transform" : ""
+                }`}
               >
                 {/* Outer Front Cover */}
                 <div
                   style={{
                     ...coverStyle,
                     backfaceVisibility: "hidden",
+                    transform: "translateZ(0.5px)",
                   }}
                   className="absolute inset-0 flex flex-col items-center justify-between rounded-r-md border border-black/40 p-8 shadow-[0_24px_55px_rgba(0,0,0,0.75),inset_2px_0_8px_rgba(255,240,210,0.16)]"
                 >
@@ -792,12 +717,12 @@ export function OpenBook({
                   </div>
                 </div>
 
-                {/* Inner Front Cover -> Left Page of the Spread */}
+                {/* Inner Front Cover -> Left Page of the Spread (lands at exact same world z = 0 as right page) */}
                 <div
                   style={{
                     backgroundColor: book.shadeColor,
                     backfaceVisibility: "hidden",
-                    transform: "rotateY(180deg)",
+                    transform: "rotateY(180deg) translateZ(1px)",
                   }}
                   className="pointer-events-auto absolute inset-0 rounded-l-md p-2 pr-0 shadow-[0_30px_65px_rgba(0,0,0,0.75)]"
                 >
@@ -843,6 +768,114 @@ export function OpenBook({
                 </div>
               </div>
             </div>
+
+            {/* 3D Turning Paper Leaf (placed AFTER both pages at +halfDepth+1 so it cleanly clears both sides) */}
+            {pageTurn ? (
+              <div
+                aria-hidden="true"
+                style={{
+                  transformStyle: "preserve-3d",
+                  transform: `translateZ(${halfDepth + 1}px)`,
+                }}
+                className="pointer-events-none absolute inset-0"
+              >
+                <motion.div
+                  key={`${pageTurn.from}-${pageTurn.to}`}
+                  initial={{
+                    rotateY: pageTurn.direction === "next" ? 0 : -180,
+                  }}
+                  animate={{
+                    rotateY: pageTurn.direction === "next" ? -180 : 0,
+                  }}
+                  transition={{
+                    duration: 0.85,
+                    ease: [0.42, 0, 0.2, 1],
+                  }}
+                  onAnimationComplete={() => {
+                    setSpreadIndex(pageTurn.to);
+                    setPageTurn(null);
+                  }}
+                  style={{
+                    transformOrigin: "left center",
+                    transformStyle: "preserve-3d",
+                  }}
+                  className="absolute inset-0 will-change-transform"
+                >
+                  {/* Front of turning leaf (right-side page, 1:1 layout match with static right page) */}
+                  <div
+                    style={{ backfaceVisibility: "hidden" }}
+                    className="absolute inset-0 p-2 pl-0"
+                  >
+                    <div className="book-paper relative flex h-full w-full flex-col overflow-hidden rounded-r-[3px] px-8 pt-7 pb-5 pl-10 shadow-[inset_10px_0_20px_rgba(42,30,23,0.18)]">
+                      <div className="book-gutter-right pointer-events-none absolute inset-y-0 left-0 w-10" />
+                      <div className="relative z-10 min-h-0 flex-1 overflow-hidden">
+                        <BookSpreadPage
+                          bookId={book.id}
+                          spreadIndex={
+                            pageTurn.direction === "next"
+                              ? pageTurn.from
+                              : pageTurn.to
+                          }
+                          side="right"
+                        />
+                      </div>
+                      <footer className="relative z-10 mt-3 flex shrink-0 items-center justify-between border-t border-ink/12 pt-2 font-display text-xs text-ink/65">
+                        <span>
+                          {book.romanNumeral} ·{" "}
+                          {tOpen("pageOf", {
+                            page:
+                              (pageTurn.direction === "next"
+                                ? pageTurn.from
+                                : pageTurn.to) *
+                                2 +
+                              2,
+                            total: totalPages,
+                          })}
+                        </span>
+                      </footer>
+                    </div>
+                  </div>
+
+                  {/* Back of turning leaf (left-side page, 1:1 layout match with static left page) */}
+                  <div
+                    style={{
+                      backfaceVisibility: "hidden",
+                      transform: "rotateY(180deg)",
+                    }}
+                    className="absolute inset-0 p-2 pr-0"
+                  >
+                    <div className="book-paper relative flex h-full w-full flex-col overflow-hidden rounded-l-[3px] px-8 pt-7 pb-5 pr-10 shadow-[inset_-10px_0_20px_rgba(42,30,23,0.18)]">
+                      <div className="book-gutter-left pointer-events-none absolute inset-y-0 right-0 w-10" />
+                      <div className="relative z-10 min-h-0 flex-1 overflow-hidden">
+                        <BookSpreadPage
+                          bookId={book.id}
+                          spreadIndex={
+                            pageTurn.direction === "next"
+                              ? pageTurn.to
+                              : pageTurn.from
+                          }
+                          side="left"
+                        />
+                      </div>
+                      <footer className="relative z-10 mt-3 flex shrink-0 items-center justify-end border-t border-ink/12 pt-2 font-display text-xs text-ink/65">
+                        <span>
+                          {tOpen("pageOf", {
+                            page:
+                              (pageTurn.direction === "next"
+                                ? pageTurn.to
+                                : pageTurn.from) *
+                                2 +
+                              1,
+                            total: totalPages,
+                          })}{" "}
+                          · {book.romanNumeral}
+                        </span>
+                      </footer>
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+            ) : null}
           </div>
         </div>
       )}

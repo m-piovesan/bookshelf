@@ -1,0 +1,192 @@
+{
+  "metadata": {
+    "siteName": "Matheus — Bookshelf Portfolio",
+    "title": "Matheus M. Piovesan — Interactive Bookshelf Portfolio",
+    "description": "Front-end & full-stack web developer portfolio presented as a cozy wooden bookshelf."
+  },
+  "languageSwitcher": {
+    "navLabel": "Language selection",
+    "switchTo": "Switch language to {language}",
+    "locales": {
+      "pt-BR": {
+        "short": "PT",
+        "name": "Português (Brasil)"
+      },
+      "en": {
+        "short": "EN",
+        "name": "English"
+      },
+      "es": {
+        "short": "ES",
+        "name": "Español"
+      }
+    }
+  },
+  "shelf": {
+    "regionLabel": "Matheus's portfolio bookshelf",
+    "ownerPlate": "Matheus — Library",
+    "pickBookHint": "Pick a book",
+    "openBookLabel": "Open book: {title}"
+  },
+  "openBook": {
+    "closeLabel": "Close book",
+    "leftPageLabel": "Left page",
+    "rightPageLabel": "Right page",
+    "prevPageLabel": "Previous pages",
+    "nextPageLabel": "Next pages",
+    "pageOf": "{page} / {total}",
+    "openedAnnouncement": "Opened book: {title}",
+    "closedAnnouncement": "Returned book to the shelf"
+  },
+  "books": {
+    "about": {
+      "title": "About Me & Contact",
+      "left": {
+        "chapter": "Chapter I",
+        "heading": "Matheus M. Piovesan",
+        "role": "Front-End & Full-Stack Developer",
+        "photoPlaceholder": "TODO: Add portrait photo",
+        "bio": "Web developer experienced in React, Next.js, Vue, Svelte, TypeScript, React Native, Tailwind, and SASS—comfortable in Linux environments, Git workflows, and building user-centered interfaces.",
+        "locationLabel": "Location",
+        "locationValue": "Curitiba, PR — Brazil (originally from Videira, SC)",
+        "languagesLabel": "Languages",
+        "languagesValue": "Portuguese (Native), English (Fluent), Spanish & French (Basic)"
+      },
+      "right": {
+        "heading": "Get in Touch",
+        "intro": "Feel free to reach out for opportunities, collaborations, or a quick chat.",
+        "emailLabel": "Email",
+        "emailValue": "matheusmoraespiovesan@gmail.com",
+        "githubLabel": "GitHub",
+        "githubValue": "github.com/m-piovesan",
+        "linkedinLabel": "LinkedIn",
+        "linkedinValue": "linkedin.com/in/matheus-mpiovesan",
+        "resumeHeading": "Résumé",
+        "resumeButton": "Download Résumé (PDF)",
+        "resumeTodo": "TODO: Export and attach PDF résumé"
+      }
+    },
+    "education": {
+      "title": "Education",
+      "left": {
+        "chapter": "Higher Education",
+        "degree": "B.Sc. in Computer Science",
+        "institution": "UFPR — Federal University of Paraná",
+        "period": "2022 – Present · Curitiba, PR",
+        "summary": "Building a strong foundation from theoretical fundamentals to practical systems at one of Brazil's top universities.",
+        "highlightsLabel": "Highlights",
+        "highlight1": "Scientific initiation & extension: Ciência nas Escolas, DezMente Cognitive App (MoCA), and Ciência para Todos.",
+        "highlight2": "Undergraduate repositories on GitHub covering Cryptography, Computer Networks II, and Distributed Systems."
+      },
+      "right": {
+        "chapter": "Technical Education",
+        "degree": "Technical High School in Informatics",
+        "institution": "IFC — Instituto Federal Catarinense",
+        "period": "2019 – 2021 · Videira, SC",
+        "summary": "Full-time federal technical high school where I had my first deep dive into computer science and web development.",
+        "highlightsLabel": "Highlights",
+        "highlight1": "First foundations in HTML, CSS, and programming—sparked by Professor Manfe's classes.",
+        "highlight2": "Completed the integrated IT technical curriculum, navigating remote classes during the pandemic."
+      }
+    },
+    "experience": {
+      "title": "Professional Experience",
+      "left": {
+        "chapter": "Current Role",
+        "role": "Front-End Developer",
+        "company": "G&S Agro Informática · Remote",
+        "period": "Oct 2025 – Present",
+        "summary": "Building agricultural software and systems for nationwide clients using Next.js, TypeScript, and Material UI, guided by Clean Code, Design Patterns, and SOLID principles.",
+        "highlightsLabel": "Key Contributions",
+        "highlight1": "UI architecture and user-centered interface design focused on intuitive, adaptable workflows.",
+        "highlight2": "Turning business needs into technical issues, structuring backlogs, PRs, and code reviews."
+      },
+      "right": {
+        "chapter": "Previous Roles",
+        "mindtech": {
+          "company": "Mindtech · Curitiba, PR",
+          "role": "Front-End Development Intern",
+          "period": "Sep 2024 – Oct 2025",
+          "summary": "Built responsive, accessible interfaces with Next.js, Svelte, TypeScript, and React Native across industrial monitoring, real-time tactical security, and healthcare platforms in an agile startup. Led teams in internal hackathons and kept Jira workflows up to date."
+        },
+        "bellosoft": {
+          "company": "Bellosoft · Remote",
+          "role": "Junior Front-End Developer",
+          "period": "Apr 2024 – Aug 2024",
+          "summary": "First formal dev role—built responsive web apps (dog adoption, organic food sales, business dashboards) with Vue.js, TypeScript, Styled Components, and SASS (BEM). Integrated .NET APIs, contributed to C#/.NET tasks, and ensured code quality through testing and debugging."
+        },
+        "united": {
+          "company": "United Idiomas · Videira, SC",
+          "role": "English Teacher",
+          "period": "Apr 2021 – Dec 2021",
+          "summary": "Guided dozens of students of all ages and levels—including international remote learners—to English fluency. Launched a new initiative that boosted retention and brought back former students, while also coordinating social media and graphic design."
+        }
+      }
+    },
+    "projects": {
+      "title": "Projects & Skills",
+      "left": {
+        "chapter": "Featured Work",
+        "heading": "Selected Projects",
+        "stackLabel": "Stack",
+        "linksLabel": "Origin",
+        "project1": {
+          "name": "Ciência nas Escolas",
+          "description": "Educational application supporting elementary schools across Paraná, built with both front-end and back-end contributions.",
+          "stack": "React, HTML, CSS, Bootstrap, SCRUM",
+          "links": "UFPR Scientific Initiation"
+        },
+        "project2": {
+          "name": "DezMente Cognitive App",
+          "description": "Application designed to assist in diagnosing mild cognitive impairment in older adults based on the Montreal Cognitive Assessment (MoCA).",
+          "stack": "App Development & Maintenance, MoCA",
+          "links": "UFPR Scientific Initiation"
+        },
+        "project3": {
+          "name": "Ciência para Todos",
+          "description": "University extension project where I led web page development to specification and helped manage the technology department.",
+          "stack": "Web Development, Tech Management",
+          "links": "UFPR Extension · github.com/m-piovesan"
+        }
+      },
+      "right": {
+        "chapter": "Toolbox",
+        "heading": "Skills by Category",
+        "frontendLabel": "Front-End & UI",
+        "frontendItems": "React (Next.js), Vue (Nuxt.js), Svelte, React Native, Expo, TanStack, Tailwind CSS, SASS, Material UI, Styled Components, BEM",
+        "languagesLabel": "Languages",
+        "languagesItems": "TypeScript, JavaScript, SQL, C# (.NET)",
+        "backendDataLabel": "Back-End & Data",
+        "backendDataItems": "REST APIs, C# / .NET integration, SQL, Docker",
+        "workflowLabel": "Tools & Workflow",
+        "workflowItems": "Git, Linux, SCRUM, Jira, Figma, Clean Code, SOLID, Design Patterns"
+      }
+    },
+    "fun": {
+      "title": "Off the Record",
+      "left": {
+        "chapter": "Chapter V",
+        "heading": "Hobbies & Curiosities",
+        "intro": "A few things outside the code editor.",
+        "hobby1Title": "Music & Trap",
+        "hobby1Body": "Big fan of trap music and sharing album reviews on Musicboard—basically a Letterboxd for music.",
+        "hobby2Title": "Cinema & Letterboxd",
+        "hobby2Body": "Always logging films and giving my takes over on Letterboxd (@jovempio).",
+        "curiosityTitle": "Videira → Curitiba",
+        "curiosityBody": "Born and raised in Videira, SC, I made the 330 km move to Curitiba for UFPR—all started by a high-school HTML & CSS class with Prof. Manfe!"
+      },
+      "right": {
+        "chapter": "Library Slip",
+        "heading": "Date Due Card",
+        "cardSubtitle": "Ex Libris — Matheus's Study",
+        "stampButton": "Stamp this book",
+        "resetButton": "Clear card",
+        "stampedBadge": "CHECKED OUT",
+        "stampCount": "{count, plural, =0 {No stamps yet} one {Stamped 1 time} other {Stamped # times}}",
+        "note1": "Thanks for visiting the shelf! Feel free to leave a stamp.",
+        "note2": "You found the secret library slip—find me on Letterboxd as @jovempio!",
+        "note3": "Every great portfolio deserves a cozy corner and a good album playing."
+      }
+    }
+  }
+}

@@ -49,9 +49,24 @@ export function AboutRightPage() {
   const t = useTranslations("books.about.right");
 
   const contacts = [
-    { label: t("emailLabel"), value: t("emailValue") },
-    { label: t("githubLabel"), value: t("githubValue") },
-    { label: t("linkedinLabel"), value: t("linkedinValue") },
+    {
+      label: t("emailLabel"),
+      value: t("emailValue"),
+      href: "mailto:matheusmoraespiovesan@gmail.com",
+      external: false,
+    },
+    {
+      label: t("githubLabel"),
+      value: t("githubValue"),
+      href: "https://github.com/m-piovesan",
+      external: true,
+    },
+    {
+      label: t("linkedinLabel"),
+      value: t("linkedinValue"),
+      href: "https://linkedin.com/in/matheus-mpiovesan",
+      external: true,
+    },
   ];
 
   return (
@@ -64,16 +79,20 @@ export function AboutRightPage() {
 
       <ul className="mt-4 space-y-2.5">
         {contacts.map((item) => (
-          <li
-            key={item.label}
-            className="rounded-sm border border-ink/12 bg-ink/3 px-3 py-2"
-          >
-            <span className="block font-display text-xs tracking-[0.16em] text-oak uppercase">
-              {item.label}
-            </span>
-            <span className="mt-0.5 block text-sm text-ink/90">
-              {item.value}
-            </span>
+          <li key={item.label}>
+            <a
+              href={item.href}
+              target={item.external ? "_blank" : undefined}
+              rel={item.external ? "noopener noreferrer" : undefined}
+              className="block rounded-sm border border-ink/12 bg-ink/3 px-3 py-2 transition-colors hover:border-oak/45 hover:bg-oak/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oak"
+            >
+              <span className="block font-display text-xs tracking-[0.16em] text-oak uppercase">
+                {item.label}
+              </span>
+              <span className="mt-0.5 block text-sm text-ink/90 underline decoration-oak/40 underline-offset-2">
+                {item.value}
+              </span>
+            </a>
           </li>
         ))}
       </ul>
