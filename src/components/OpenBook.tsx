@@ -622,9 +622,30 @@ export function OpenBook({
               }}
               className="absolute inset-0 rounded-r-md p-2 pl-0 shadow-[0_30px_65px_rgba(0,0,0,0.55)]"
             >
+              {/* Tucked envelope sandwiched BETWEEN the back cover and page 2 (overhangs top cover edge) */}
+              {book.id === "about" && visibleRightSpread === 0 ? (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-0 p-2 pl-0"
+                >
+                  <div className="relative flex h-full w-full flex-col px-8 pt-7 pb-5 pl-10">
+                    <div className="relative flex min-h-0 flex-1 items-center justify-center">
+                      <div className="relative -my-20 h-[500px] w-56 -translate-y-6 rotate-[1.8deg] overflow-hidden rounded-[4px] border border-oak/50 bg-gradient-to-r from-[#c4a46f] to-[#dfc79b] shadow-[0_14px_28px_rgba(24,14,8,0.5)] sm:-my-24 sm:h-[600px] sm:w-64">
+                        <div className="absolute inset-y-0 right-0 w-[44%] border-l border-ink/10 bg-gradient-to-l from-[#eedcb8] to-[#dec494] opacity-85" />
+                      </div>
+                    </div>
+                    <div className="mt-3 h-[29px] shrink-0" />
+                  </div>
+                </div>
+              ) : null}
+
               <section
                 aria-label={tOpen("rightPageLabel")}
-                className="book-paper relative flex h-full w-full flex-col overflow-hidden rounded-r-[3px] px-8 pt-7 pb-5 pl-10 shadow-[inset_10px_0_20px_rgba(42,30,23,0.18),3px_0_0_#d8c7a6,6px_0_0_#c6b28d]"
+                className={`book-paper relative z-10 flex h-full w-full flex-col rounded-r-[3px] px-8 pt-7 pb-5 pl-10 shadow-[inset_10px_0_20px_rgba(42,30,23,0.18),3px_0_0_#d8c7a6,6px_0_0_#c6b28d] ${
+                  book.id === "about" && visibleRightSpread === 1
+                    ? "overflow-visible"
+                    : "overflow-hidden"
+                }`}
               >
                 {/* Gutter shadow on inner left edge */}
                 <div
@@ -644,7 +665,13 @@ export function OpenBook({
                   ×
                 </button>
 
-                <div className="relative z-10 min-h-0 flex-1 overflow-hidden">
+                <div
+                  className={`relative min-h-0 flex-1 ${
+                    book.id === "about" && visibleRightSpread === 1
+                      ? "z-30 overflow-visible"
+                      : "z-10 overflow-hidden"
+                  }`}
+                >
                   <BookSpreadPage
                     bookId={book.id}
                     spreadIndex={visibleRightSpread}

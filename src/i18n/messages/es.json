@@ -60,10 +60,23 @@
         "githubLabel": "GitHub",
         "githubValue": "github.com/m-piovesan",
         "linkedinLabel": "LinkedIn",
-        "linkedinValue": "linkedin.com/in/matheus-mpiovesan",
-        "resumeHeading": "Currículum",
-        "resumeButton": "Descargar Currículum (PDF)",
-        "resumeTodo": "TODO: Exportar y adjuntar currículum en PDF"
+        "linkedinValue": "linkedin.com/in/matheus-mpiovesan"
+      },
+      "resume": {
+        "chapter": "Curriculum Vitae",
+        "heading": "Mi Currículum",
+        "intro": "Un resumen completo de mi formación, experiencia profesional y habilidades técnicas en formato listo para imprimir.",
+        "instruction": "Haz clic en el sobre sellado en la página opuesta para abrir y leer el PDF directamente, o descargar una copia.",
+        "envelopeHeading": "Documento Sellado",
+        "envelopeLabel": "Abrir sobre del currículum",
+        "envelopeHint": "Haz clic para abrir el sobre",
+        "modalTitle": "Currículum — Matheus M. Piovesan",
+        "closeModal": "Cerrar visor del currículum",
+        "downloadPdf": "Descargar PDF",
+        "openNewTab": "Abrir en nueva pestaña",
+        "pdfTitle": "Currículum en PDF de Matheus M. Piovesan",
+        "missingPdfTitle": "PDF aún no añadido",
+        "missingPdfBody": "TODO: Exporta tu currículum en PDF y colócalo en public/resume.pdf para mostrarlo dentro de este sobre."
       }
     },
     "education": {

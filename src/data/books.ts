@@ -26,6 +26,8 @@ export interface BookConfig {
   spineStyle: BookSpineStyle;
   /** Optional subtle bookmark ribbon peeking from the top edge */
   ribbonColor?: string;
+  /** Whether a tucked envelope visibly peeks out from the top of the closed book */
+  hasTuckedEnvelope?: boolean;
 }
 
 export const BOOKS: readonly BookConfig[] = [
@@ -40,6 +42,7 @@ export const BOOKS: readonly BookConfig[] = [
     widthPx: 108,
     mobileWidthPx: 58,
     spineStyle: "ribbed-leather",
+    hasTuckedEnvelope: true,
   },
   {
     id: "education",

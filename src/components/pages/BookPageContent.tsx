@@ -1,7 +1,12 @@
 "use client";
 
 import type { BookId } from "@/data/books";
-import { AboutLeftPage, AboutRightPage } from "./AboutPages";
+import {
+  AboutLeftPage,
+  AboutResumeLeftPage,
+  AboutResumeRightPage,
+  AboutRightPage,
+} from "./AboutPages";
 import { EducationLeftPage, EducationRightPage } from "./EducationPages";
 import {
   ExperienceCurrentPage,
@@ -16,7 +21,7 @@ import {
 } from "./ProjectsPages";
 
 const SPREAD_COUNTS: Record<BookId, number> = {
-  about: 1,
+  about: 2,
   education: 1,
   experience: 2,
   projects: 2,
@@ -40,10 +45,17 @@ export function BookSpreadPage({
 }) {
   switch (bookId) {
     case "about":
+      if (spreadIndex === 0) {
+        return side === "left" ? (
+          <AboutLeftPage titleId={titleId} />
+        ) : (
+          <AboutRightPage />
+        );
+      }
       return side === "left" ? (
-        <AboutLeftPage titleId={titleId} />
+        <AboutResumeLeftPage />
       ) : (
-        <AboutRightPage />
+        <AboutResumeRightPage />
       );
 
     case "education":
