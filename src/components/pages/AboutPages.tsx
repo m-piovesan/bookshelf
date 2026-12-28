@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { ResumeEnvelope } from "@/components/ResumeEnvelope";
 
 export function AboutLeftPage({ titleId }: { titleId?: string }) {
   const t = useTranslations("books.about.left");
@@ -77,14 +78,14 @@ export function AboutRightPage() {
       <div className="my-2.5 h-px w-14 bg-oak/45" />
       <p className="text-sm leading-relaxed text-ink/85">{t("intro")}</p>
 
-      <ul className="mt-4 space-y-2.5">
+      <ul className="mt-5 space-y-3">
         {contacts.map((item) => (
           <li key={item.label}>
             <a
               href={item.href}
               target={item.external ? "_blank" : undefined}
               rel={item.external ? "noopener noreferrer" : undefined}
-              className="block rounded-sm border border-ink/12 bg-ink/3 px-3 py-2 transition-colors hover:border-oak/45 hover:bg-oak/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oak"
+              className="block rounded-sm border border-ink/12 bg-ink/3 px-3.5 py-2.5 transition-colors hover:border-oak/45 hover:bg-oak/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oak"
             >
               <span className="block font-display text-xs tracking-[0.16em] text-oak uppercase">
                 {item.label}
@@ -96,20 +97,34 @@ export function AboutRightPage() {
           </li>
         ))}
       </ul>
-
-      <div className="mt-auto pt-4">
-        <p className="font-display text-xs tracking-[0.16em] text-oak uppercase">
-          {t("resumeHeading")}
-        </p>
-        <div className="mt-1.5 rounded-sm border border-dashed border-oak/45 bg-oak/8 px-3.5 py-2.5">
-          <span className="block font-display text-sm font-semibold text-ink">
-            {t("resumeButton")}
-          </span>
-          <span className="mt-0.5 block text-xs text-ink/75 italic">
-            {t("resumeTodo")}
-          </span>
-        </div>
-      </div>
     </div>
   );
+}
+
+export function AboutResumeLeftPage() {
+  const t = useTranslations("books.about.resume");
+
+  return (
+    <div className="flex h-full flex-col">
+      <p className="font-display text-xs tracking-[0.22em] text-oak uppercase">
+        {t("chapter")}
+      </p>
+      <h3 className="mt-1 font-display text-2xl font-semibold text-ink sm:text-[26px]">
+        {t("heading")}
+      </h3>
+      <div className="my-3.5 h-px w-16 bg-oak/45" />
+
+      <p className="text-sm leading-relaxed text-ink/90 sm:text-[15px]">
+        {t("intro")}
+      </p>
+
+      <p className="mt-5 rounded-sm border border-oak/30 bg-oak/8 p-4 text-sm leading-relaxed text-ink/85 italic">
+        {t("instruction")}
+      </p>
+    </div>
+  );
+}
+
+export function AboutResumeRightPage() {
+  return <ResumeEnvelope />;
 }

@@ -274,6 +274,14 @@ export function Book({
           className="pointer-events-none absolute -top-0.75 inset-x-1 h-0.75 rounded-t-xs bg-paper/80 opacity-85 shadow-[inset_0_1px_1px_rgba(0,0,0,0.3)]"
         />
 
+        {/* Tucked kraft envelope edge peeking out the top of the closed book */}
+        {book.hasTuckedEnvelope ? (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-7 left-[58%] -z-10 h-7 w-3 -translate-x-1/2 rotate-[2deg] rounded-t-[2px] border border-b-0 border-[#8a6838]/70 bg-gradient-to-r from-[#c4a46f] via-[#e8d4ad] to-[#b8955c] shadow-[0_-2px_6px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,245,220,0.65)] sm:-top-8 sm:h-8 sm:w-3.5"
+          />
+        ) : null}
+
         {/* Optional bookmark ribbon peeking out */}
         {book.ribbonColor ? (
           <span

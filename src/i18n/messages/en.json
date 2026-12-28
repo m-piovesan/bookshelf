@@ -60,10 +60,23 @@
         "githubLabel": "GitHub",
         "githubValue": "github.com/m-piovesan",
         "linkedinLabel": "LinkedIn",
-        "linkedinValue": "linkedin.com/in/matheus-mpiovesan",
-        "resumeHeading": "Résumé",
-        "resumeButton": "Download Résumé (PDF)",
-        "resumeTodo": "TODO: Export and attach PDF résumé"
+        "linkedinValue": "linkedin.com/in/matheus-mpiovesan"
+      },
+      "resume": {
+        "chapter": "Curriculum Vitae",
+        "heading": "My Résumé",
+        "intro": "A complete overview of my education, professional experience, and technical skills in a printer-friendly format.",
+        "instruction": "Click the sealed envelope on the opposite page to unfold and read the PDF directly—or download a copy for later.",
+        "envelopeHeading": "Sealed Document",
+        "envelopeLabel": "Open résumé envelope",
+        "envelopeHint": "Click to open envelope",
+        "modalTitle": "Résumé — Matheus M. Piovesan",
+        "closeModal": "Close résumé viewer",
+        "downloadPdf": "Download PDF",
+        "openNewTab": "Open in new tab",
+        "pdfTitle": "Matheus M. Piovesan Résumé PDF",
+        "missingPdfTitle": "PDF not added yet",
+        "missingPdfBody": "TODO: Export your résumé PDF and place it at public/resume.pdf to display it inside this envelope."
       }
     },
     "education": {
