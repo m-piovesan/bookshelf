@@ -1,9 +1,10 @@
 "use client";
 
-import { useAnimate, useReducedMotion } from "motion/react";
+import { motion, useAnimate, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
 import {
   type CSSProperties,
+  useCallback,
   useEffect,
   useId,
   useMemo,
@@ -11,7 +12,7 @@ import {
   useState,
 } from "react";
 import type { BookConfig } from "@/data/books";
-import { BookLeftPage, BookRightPage } from "./pages/BookPageContent";
+import { BookSpreadPage, getBookSpreadCount } from "./pages/BookPageContent";
 
 export type BookPhase = "shelf" | "taking" | "open" | "returning";
 
@@ -90,10 +91,21 @@ export function OpenBook({
   const titleId = useId();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const [scope, animate] = useAnimate<HTMLDivElement>();
+  const [spreadIndex, setSpreadIndex] = useState(0);
+  const [pageTurn, setPageTurn] = useState<{
+    from: number;
+    to: number;
+    direction: "next" | "prev";
+  } | null>(null);
   const [viewport, setViewport] = useState(() => ({
     vw: typeof window !== "undefined" ? window.innerWidth : 1280,
     vh: typeof window !== "undefined" ? window.innerHeight : 800,
   }));
+
+  const totalSpreads = getBookSpreadCount(book.id);
+  const totalPages = totalSpreads * 2;
+  const canGoPrev = spreadIndex > 0 && !pageTurn;
+  const canGoNext = spreadIndex < totalSpreads - 1 && !pageTurn;
 
   useEffect(() => {
     function handleResize() {
@@ -108,6 +120,28 @@ export function OpenBook({
     [slotMetrics, viewport]
   );
 
+  const useSimpleDialog = Boolean(prefersReducedMotion) || geometry.isMobile;
+
+  const turnPage = useCallback(
+    (direction: "next" | "prev") => {
+      if (phase !== "open" || pageTurn) return;
+      const target = direction === "next" ? spreadIndex + 1 : spreadIndex - 1;
+      if (target < 0 || target >= totalSpreads) return;
+
+      if (useSimpleDialog) {
+        setSpreadIndex(target);
+      } else {
+        setPageTurn({ from: spreadIndex, to: target, direction });
+      }
+    },
+    [phase, pageTurn, spreadIndex, totalSpreads, useSimpleDialog]
+  );
+
+  const handleClose = useCallback(() => {
+    if (pageTurn) return;
+    onRequestClose();
+  }, [pageTurn, onRequestClose]);
+
   // Lock background page scroll while the book modal is mounted
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -117,7 +151,7 @@ export function OpenBook({
     };
   }, []);
 
-  // Close on Escape and trap Tab focus within the open book dialog
+  // Close on Escape, turn pages on ArrowLeft/ArrowRight, and trap Tab focus within dialog
   useEffect(() => {
     const FOCUSABLE_SELECTOR =
       'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -127,7 +161,19 @@ export function OpenBook({
 
       if (event.key === "Escape") {
         event.preventDefault();
-        onRequestClose();
+        handleClose();
+        return;
+      }
+
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        turnPage("next");
+        return;
+      }
+
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        turnPage("prev");
         return;
       }
 
@@ -156,7 +202,7 @@ export function OpenBook({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [phase, onRequestClose, scope]);
+  }, [phase, handleClose, turnPage, scope]);
 
   // Move focus into the dialog once fully open
   useEffect(() => {
@@ -354,7 +400,13 @@ export function OpenBook({
     onReturnComplete,
   ]);
 
-  const useSimpleDialog = Boolean(prefersReducedMotion) || geometry.isMobile;
+  const visibleLeftSpread =
+    pageTurn?.direction === "prev" ? pageTurn.to : spreadIndex;
+  const visibleRightSpread =
+    pageTurn?.direction === "next" ? pageTurn.to : spreadIndex;
+
+  const leftPageNum = visibleLeftSpread * 2 + 1;
+  const rightPageNum = visibleRightSpread * 2 + 2;
 
   const coverStyle: CSSProperties = {
     backgroundColor: book.color,
@@ -397,7 +449,7 @@ export function OpenBook({
       <div
         data-backdrop=""
         onClick={() => {
-          if (phase === "open") onRequestClose();
+          if (phase === "open") handleClose();
         }}
         className="absolute inset-0 bg-black/72 backdrop-blur-[2px]"
       />
@@ -420,7 +472,7 @@ export function OpenBook({
             <button
               ref={closeButtonRef}
               type="button"
-              onClick={onRequestClose}
+              onClick={handleClose}
               aria-label={tOpen("closeLabel")}
               className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-current/35 text-xl leading-none transition-colors hover:bg-black/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lamp-amber"
             >
@@ -429,14 +481,60 @@ export function OpenBook({
           </div>
 
           {/* Stacked on mobile, side-by-side on desktop reduced-motion */}
-          <div className="grid flex-1 grid-cols-1 divide-y divide-ink/15 overflow-y-auto md:grid-cols-2 md:divide-x md:divide-y-0">
-            <section aria-label={tOpen("leftPageLabel")} className="p-6 sm:p-8">
-              <BookLeftPage bookId={book.id} titleId={`${titleId}-left`} />
+          <div className="grid flex-1 grid-cols-1 divide-y divide-ink/15 overflow-y-auto md:grid-cols-2 md:divide-x md:divide-y-0 md:overflow-hidden">
+            <section aria-label={tOpen("leftPageLabel")} className="p-6 sm:p-7">
+              <BookSpreadPage
+                bookId={book.id}
+                spreadIndex={spreadIndex}
+                side="left"
+                titleId={`${titleId}-left`}
+              />
             </section>
-            <section aria-label={tOpen("rightPageLabel")} className="p-6 sm:p-8">
-              <BookRightPage bookId={book.id} />
+            <section aria-label={tOpen("rightPageLabel")} className="p-6 sm:p-7">
+              <BookSpreadPage
+                bookId={book.id}
+                spreadIndex={spreadIndex}
+                side="right"
+              />
             </section>
           </div>
+
+          {/* Pagination footer when book has multiple spreads */}
+          {totalSpreads > 1 ? (
+            <div className="flex shrink-0 items-center justify-between border-t border-ink/15 bg-paper px-5 py-2.5">
+              <div className="min-w-27.5">
+                {spreadIndex > 0 ? (
+                  <button
+                    type="button"
+                    disabled={!canGoPrev}
+                    onClick={() => turnPage("prev")}
+                    aria-label={tOpen("prevPageLabel")}
+                    className="min-h-10 cursor-pointer rounded-sm border border-ink/25 px-3 py-1 font-display text-xs font-semibold text-ink transition-colors hover:bg-oak/15 disabled:cursor-not-allowed disabled:opacity-35"
+                  >
+                    ← {tOpen("prevPageLabel")}
+                  </button>
+                ) : null}
+              </div>
+
+              <span className="font-display text-xs text-ink/75">
+                {tOpen("pageOf", { page: spreadIndex + 1, total: totalSpreads })}
+              </span>
+              
+              <div className="flex min-w-27.5 justify-end">
+                {spreadIndex < totalSpreads - 1 ? (
+                  <button
+                    type="button"
+                    disabled={!canGoNext}
+                    onClick={() => turnPage("next")}
+                    aria-label={tOpen("nextPageLabel")}
+                    className="min-h-10 cursor-pointer rounded-sm border border-ink/25 px-3 py-1 font-display text-xs font-semibold text-ink transition-colors hover:bg-oak/15 disabled:cursor-not-allowed disabled:opacity-35"
+                  >
+                    {tOpen("nextPageLabel")} →
+                  </button>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
         </div>
       ) : (
         /* Desktop/Tablet 3D hinged two-page spread */
@@ -457,7 +555,7 @@ export function OpenBook({
             <div
               aria-hidden="true"
               style={spineFaceStyle}
-              className="pointer-events-none absolute inset-y-0 left-0 flex flex-col items-center justify-between rounded-t-[4px] rounded-b-[2px] border-x border-t border-black/40 px-2 py-6 shadow-[inset_0_2px_4px_rgba(255,240,210,0.18)]"
+              className="pointer-events-none absolute inset-y-0 left-0 flex flex-col items-center justify-between rounded-t-sm rounded-b-xs border-x border-t border-black/40 px-2 py-6 shadow-[inset_0_2px_4px_rgba(255,240,210,0.18)]"
             >
               <span className="font-display text-sm font-semibold tracking-[0.22em] opacity-85">
                 {book.romanNumeral}
@@ -524,7 +622,7 @@ export function OpenBook({
             >
               <section
                 aria-label={tOpen("rightPageLabel")}
-                className="book-paper relative flex h-full w-full flex-col overflow-y-auto rounded-r-[3px] p-8 pl-10 shadow-[inset_10px_0_20px_rgba(42,30,23,0.18),3px_0_0_#d8c7a6,6px_0_0_#c6b28d]"
+                className="book-paper relative flex h-full w-full flex-col overflow-hidden rounded-r-[3px] px-8 pt-7 pb-5 pl-10 shadow-[inset_10px_0_20px_rgba(42,30,23,0.18),3px_0_0_#d8c7a6,6px_0_0_#c6b28d]"
               >
                 {/* Gutter shadow on inner left edge */}
                 <div
@@ -537,28 +635,120 @@ export function OpenBook({
                   ref={closeButtonRef}
                   data-close-btn=""
                   type="button"
-                  onClick={onRequestClose}
+                  onClick={handleClose}
                   aria-label={tOpen("closeLabel")}
                   className="absolute top-4 right-4 z-20 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-ink/25 bg-paper/90 text-xl leading-none text-ink transition-colors hover:bg-oak/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oak"
                 >
                   ×
                 </button>
 
-                <div className="relative z-10 flex-1">
-                  <BookRightPage bookId={book.id} />
+                <div className="relative z-10 min-h-0 flex-1 overflow-hidden">
+                  <BookSpreadPage
+                    bookId={book.id}
+                    spreadIndex={visibleRightSpread}
+                    side="right"
+                  />
                 </div>
 
-                {/* Subtle classic book folio footer */}
-                <footer
-                  aria-hidden="true"
-                  className="relative z-10 mt-4 flex items-center justify-end gap-2 border-t border-ink/10 pt-2 font-display text-xs text-ink/55"
-                >
-                  <span>{book.romanNumeral}</span>
-                  <span>·</span>
-                  <span>2</span>
+                {/* Classic book folio footer + Next page control */}
+                <footer className="relative z-10 mt-3 flex shrink-0 items-center justify-between border-t border-ink/12 pt-2 font-display text-xs text-ink/65">
+                  <span aria-hidden="true">
+                    {book.romanNumeral} · {tOpen("pageOf", { page: rightPageNum, total: totalPages })}
+                  </span>
+                  {visibleRightSpread < totalSpreads - 1 ? (
+                    <button
+                      type="button"
+                      disabled={!canGoNext}
+                      onClick={() => turnPage("next")}
+                      aria-label={tOpen("nextPageLabel")}
+                      className="cursor-pointer rounded-sm px-2 py-0.5 font-display text-xs font-semibold text-oak transition-colors hover:bg-oak/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oak disabled:pointer-events-none disabled:opacity-30"
+                    >
+                      {tOpen("nextPageLabel")} →
+                    </button>
+                  ) : null}
                 </footer>
               </section>
             </div>
+
+            {/* 3D Turning Paper Leaf (renders only while flipping between spreads) */}
+            {pageTurn ? (
+              <div
+                aria-hidden="true"
+                style={{
+                  transformStyle: "preserve-3d",
+                  transform: `translateZ(${halfDepth + 1}px)`,
+                }}
+                className="pointer-events-none absolute inset-0"
+              >
+                <motion.div
+                  key={`${pageTurn.from}-${pageTurn.to}`}
+                  initial={{
+                    rotateY: pageTurn.direction === "next" ? 0 : -180,
+                  }}
+                  animate={{
+                    rotateY: pageTurn.direction === "next" ? -180 : 0,
+                  }}
+                  transition={{
+                    duration: 0.85,
+                    ease: [0.42, 0, 0.2, 1],
+                  }}
+                  onAnimationComplete={() => {
+                    setSpreadIndex(pageTurn.to);
+                    setPageTurn(null);
+                  }}
+                  style={{
+                    transformOrigin: "left center",
+                    transformStyle: "preserve-3d",
+                  }}
+                  className="absolute inset-0 will-change-transform"
+                >
+                  {/* Front of turning leaf (right-side page) */}
+                  <div
+                    style={{ backfaceVisibility: "hidden" }}
+                    className="absolute inset-0 p-2 pl-0"
+                  >
+                    <div className="book-paper relative flex h-full w-full flex-col overflow-hidden rounded-r-[3px] px-8 pt-7 pb-5 pl-10 shadow-[inset_10px_0_20px_rgba(42,30,23,0.18),0_12px_28px_rgba(0,0,0,0.28)]">
+                      <div className="book-gutter-right pointer-events-none absolute inset-y-0 left-0 w-10" />
+                      <div className="relative z-10 min-h-0 flex-1 overflow-hidden">
+                        <BookSpreadPage
+                          bookId={book.id}
+                          spreadIndex={
+                            pageTurn.direction === "next"
+                              ? pageTurn.from
+                              : pageTurn.to
+                          }
+                          side="right"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Back of turning leaf (left-side page) */}
+                  <div
+                    style={{
+                      backfaceVisibility: "hidden",
+                      transform: "rotateY(180deg)",
+                    }}
+                    className="absolute inset-0 p-2 pr-0"
+                  >
+                    <div className="book-paper relative flex h-full w-full flex-col overflow-hidden rounded-l-[3px] px-8 pt-7 pb-5 pr-10 shadow-[inset_-10px_0_20px_rgba(42,30,23,0.18),0_12px_28px_rgba(0,0,0,0.28)]">
+                      <div className="book-gutter-left pointer-events-none absolute inset-y-0 right-0 w-10" />
+                      <div className="relative z-10 min-h-0 flex-1 overflow-hidden">
+                        <BookSpreadPage
+                          bookId={book.id}
+                          spreadIndex={
+                            pageTurn.direction === "next"
+                              ? pageTurn.to
+                              : pageTurn.from
+                          }
+                          side="left"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+            ) : null}
 
             {/* Front cover Z-plane wrapper (keeps hinge permanently at +halfDepth while Motion animates rotateY) */}
             <div
@@ -577,65 +767,80 @@ export function OpenBook({
                 }}
                 className="pointer-events-none absolute inset-0 will-change-transform"
               >
-              {/* Outer Front Cover */}
-              <div
-                style={{
-                  ...coverStyle,
-                  backfaceVisibility: "hidden",
-                }}
-                className="absolute inset-0 flex flex-col items-center justify-between rounded-r-md border border-black/40 p-8 shadow-[0_24px_55px_rgba(0,0,0,0.75),inset_2px_0_8px_rgba(255,240,210,0.16)]"
-              >
+                {/* Outer Front Cover */}
                 <div
-                  style={{ borderColor: book.foilColor }}
-                  className="flex h-full w-full flex-col items-center justify-between rounded-[2px] border p-6 opacity-90"
+                  style={{
+                    ...coverStyle,
+                    backfaceVisibility: "hidden",
+                  }}
+                  className="absolute inset-0 flex flex-col items-center justify-between rounded-r-md border border-black/40 p-8 shadow-[0_24px_55px_rgba(0,0,0,0.75),inset_2px_0_8px_rgba(255,240,210,0.16)]"
                 >
-                  <span className="font-display text-sm tracking-[0.28em]">
-                    {book.romanNumeral}
-                  </span>
-                  <span className="text-center font-display text-3xl font-semibold tracking-wide">
-                    {title}
-                  </span>
-                  <span
-                    style={{ backgroundColor: book.foilColor }}
-                    className="h-2.5 w-2.5 rotate-45"
-                  />
-                </div>
-              </div>
-
-              {/* Inner Front Cover -> Left Page of the Spread */}
-              <div
-                style={{
-                  backgroundColor: book.shadeColor,
-                  backfaceVisibility: "hidden",
-                  transform: "rotateY(180deg)",
-                }}
-                className="pointer-events-auto absolute inset-0 rounded-l-md p-2 pr-0 shadow-[0_30px_65px_rgba(0,0,0,0.75)]"
-              >
-                <section
-                  aria-label={tOpen("leftPageLabel")}
-                  className="book-paper relative flex h-full w-full flex-col overflow-y-auto rounded-l-[3px] p-8 pr-10 shadow-[inset_-10px_0_20px_rgba(42,30,23,0.18),-3px_0_0_#d8c7a6,-6px_0_0_#c6b28d]"
-                >
-                  {/* Gutter shadow on inner right edge */}
                   <div
-                    aria-hidden="true"
-                    className="book-gutter-left pointer-events-none absolute inset-y-0 right-0 w-10"
-                  />
-
-                  <div className="relative z-10 flex-1">
-                    <BookLeftPage bookId={book.id} titleId={titleId} />
-                  </div>
-
-                  {/* Subtle classic book folio footer */}
-                  <footer
-                    aria-hidden="true"
-                    className="relative z-10 mt-4 flex items-center justify-start gap-2 border-t border-ink/10 pt-2 font-display text-xs text-ink/55"
+                    style={{ borderColor: book.foilColor }}
+                    className="flex h-full w-full flex-col items-center justify-between rounded-xs border p-6 opacity-90"
                   >
-                    <span>1</span>
-                    <span>·</span>
-                    <span>{book.romanNumeral}</span>
-                  </footer>
-                </section>
-              </div>
+                    <span className="font-display text-sm tracking-[0.28em]">
+                      {book.romanNumeral}
+                    </span>
+                    <span className="text-center font-display text-3xl font-semibold tracking-wide">
+                      {title}
+                    </span>
+                    <span
+                      style={{ backgroundColor: book.foilColor }}
+                      className="h-2.5 w-2.5 rotate-45"
+                    />
+                  </div>
+                </div>
+
+                {/* Inner Front Cover -> Left Page of the Spread */}
+                <div
+                  style={{
+                    backgroundColor: book.shadeColor,
+                    backfaceVisibility: "hidden",
+                    transform: "rotateY(180deg)",
+                  }}
+                  className="pointer-events-auto absolute inset-0 rounded-l-md p-2 pr-0 shadow-[0_30px_65px_rgba(0,0,0,0.75)]"
+                >
+                  <section
+                    aria-label={tOpen("leftPageLabel")}
+                    className="book-paper relative flex h-full w-full flex-col overflow-hidden rounded-l-[3px] px-8 pt-7 pb-5 pr-10 shadow-[inset_-10px_0_20px_rgba(42,30,23,0.18),-3px_0_0_#d8c7a6,-6px_0_0_#c6b28d]"
+                  >
+                    {/* Gutter shadow on inner right edge */}
+                    <div
+                      aria-hidden="true"
+                      className="book-gutter-left pointer-events-none absolute inset-y-0 right-0 w-10"
+                    />
+
+                    <div className="relative z-10 min-h-0 flex-1 overflow-hidden">
+                      <BookSpreadPage
+                        bookId={book.id}
+                        spreadIndex={visibleLeftSpread}
+                        side="left"
+                        titleId={titleId}
+                      />
+                    </div>
+
+                    {/* Classic book folio footer + Previous page control */}
+                    <footer className="relative z-10 mt-3 flex shrink-0 items-center justify-between border-t border-ink/12 pt-2 font-display text-xs text-ink/65">
+                      {visibleLeftSpread > 0 ? (
+                        <button
+                          type="button"
+                          disabled={!canGoPrev}
+                          onClick={() => turnPage("prev")}
+                          aria-label={tOpen("prevPageLabel")}
+                          className="cursor-pointer rounded-sm px-2 py-0.5 font-display text-xs font-semibold text-oak transition-colors hover:bg-oak/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oak disabled:pointer-events-none disabled:opacity-30"
+                        >
+                          ← {tOpen("prevPageLabel")}
+                        </button>
+                      ) : (
+                        <span />
+                      )}
+                      <span aria-hidden="true">
+                        {tOpen("pageOf", { page: leftPageNum, total: totalPages })} · {book.romanNumeral}
+                      </span>
+                    </footer>
+                  </section>
+                </div>
               </div>
             </div>
           </div>

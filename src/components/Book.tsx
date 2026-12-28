@@ -42,11 +42,13 @@ function SpineDecoration({
           className="pointer-events-none absolute inset-x-0 top-5 flex flex-col gap-1.5"
         >
           <span className="h-1 w-full bg-black/30 shadow-[0_1px_0_rgba(255,255,255,0.14)]" />
+          
           <span
             className="mx-2 h-px opacity-75"
             style={{ backgroundColor: foilColor }}
           />
         </div>
+        
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-5 flex flex-col gap-1.5"
@@ -55,6 +57,7 @@ function SpineDecoration({
             className="mx-2 h-px opacity-75"
             style={{ backgroundColor: foilColor }}
           />
+        
           <span className="h-1 w-full bg-black/30 shadow-[0_1px_0_rgba(255,255,255,0.14)]" />
         </div>
       </>
@@ -66,13 +69,15 @@ function SpineDecoration({
       <>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-1.5 inset-y-2.5 rounded-[2px] border opacity-55"
+          className="pointer-events-none absolute inset-x-1.5 inset-y-2.5 rounded-xs border opacity-55"
           style={{ borderColor: foilColor }}
         />
+        
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-7 h-1.5 bg-black/30 shadow-[0_1px_0_rgba(255,255,255,0.15)]"
         />
+        
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-7 h-1.5 bg-black/30 shadow-[0_1px_0_rgba(255,255,255,0.15)]"
@@ -88,6 +93,7 @@ function SpineDecoration({
           aria-hidden="true"
           className="book-cloth-weave pointer-events-none absolute inset-0"
         />
+
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-2 top-5 flex flex-col gap-1 opacity-75"
@@ -95,6 +101,7 @@ function SpineDecoration({
           <span className="h-[1.5px]" style={{ backgroundColor: foilColor }} />
           <span className="h-px opacity-60" style={{ backgroundColor: foilColor }} />
         </div>
+        
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-2 bottom-5 flex flex-col gap-1 opacity-75"
@@ -178,7 +185,7 @@ export function Book({
     <div
       ref={slotRef}
       style={slotStyle}
-      className={`book-spine-width relative min-w-[44px] shrink-0 ${
+      className={`book-spine-width relative min-w-11 shrink-0 ${
         isPulledOut ? "z-30" : "z-10"
       }`}
     >
@@ -235,7 +242,7 @@ export function Book({
               ? REDUCED_MOTION_TRANSITION
               : PULL_OUT_SPRING
         }
-        className={`group relative flex h-full w-full flex-col items-center justify-between overflow-visible rounded-t-[4px] rounded-b-[2px] border-x border-t border-black/35 px-1.5 py-6 text-center shadow-[inset_0_2px_3px_rgba(255,236,204,0.18),4px_0_12px_rgba(0,0,0,0.48),-2px_0_6px_rgba(0,0,0,0.3)] will-change-transform focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-lamp-amber ${
+        className={`group relative flex h-full w-full flex-col items-center justify-between overflow-visible rounded-t-sm rounded-b-xs border-x border-t border-black/35 px-1.5 py-6 text-center shadow-[inset_0_2px_3px_rgba(255,236,204,0.18),4px_0_12px_rgba(0,0,0,0.48),-2px_0_6px_rgba(0,0,0,0.3)] will-change-transform focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-lamp-amber ${
           isTaken || isInteractionLocked
             ? "pointer-events-none"
             : "cursor-pointer"
@@ -248,7 +255,7 @@ export function Book({
           transition={
             prefersReducedMotion ? REDUCED_MOTION_TRANSITION : PULL_OUT_SPRING
           }
-          className="pointer-events-none absolute -inset-x-2 inset-y-0 -z-10 rounded-[4px] shadow-[0_22px_34px_rgba(0,0,0,0.78),0_10px_18px_rgba(0,0,0,0.55)]"
+          className="pointer-events-none absolute -inset-x-2 inset-y-0 -z-10 rounded-sm shadow-[0_22px_34px_rgba(0,0,0,0.78),0_10px_18px_rgba(0,0,0,0.55)]"
         />
 
         {/* Subtle warm top-light sheen on hover/focus (also gives feedback for reduced motion) */}
@@ -258,13 +265,13 @@ export function Book({
           transition={
             prefersReducedMotion ? REDUCED_MOTION_TRANSITION : PULL_OUT_SPRING
           }
-          className="pointer-events-none absolute inset-0 rounded-t-[4px] bg-gradient-to-b from-lamp-amber/18 via-transparent to-transparent"
+          className="pointer-events-none absolute inset-0 rounded-t-sm bg-linear-to-b from-lamp-amber/18 via-transparent to-transparent"
         />
 
         {/* Top page-block thickness hint */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -top-[3px] inset-x-1 h-[3px] rounded-t-[2px] bg-paper/80 opacity-85 shadow-[inset_0_1px_1px_rgba(0,0,0,0.3)]"
+          className="pointer-events-none absolute -top-0.75 inset-x-1 h-0.75 rounded-t-xs bg-paper/80 opacity-85 shadow-[inset_0_1px_1px_rgba(0,0,0,0.3)]"
         />
 
         {/* Optional bookmark ribbon peeking out */}
