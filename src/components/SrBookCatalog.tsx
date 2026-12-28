@@ -26,6 +26,7 @@ export async function SrBookCatalog({ locale }: { locale: string }) {
           <p>{tBooks("education.left.period")}</p>
           <p>{tBooks("education.left.summary")}</p>
         </section>
+
         <section>
           <h3>{tBooks("education.right.degree")} — {tBooks("education.right.institution")}</h3>
           <p>{tBooks("education.right.period")}</p>
@@ -40,6 +41,7 @@ export async function SrBookCatalog({ locale }: { locale: string }) {
           <p>{tBooks("experience.left.period")}</p>
           <p>{tBooks("experience.left.summary")}</p>
         </section>
+        
         <section>
           <h3>{tBooks("experience.right.mindtech.company")}</h3>
           <p>{tBooks("experience.right.mindtech.summary")}</p>

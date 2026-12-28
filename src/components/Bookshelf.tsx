@@ -11,7 +11,7 @@ function ShelfPlank() {
   return (
     <div aria-hidden="true" className="pointer-events-none relative z-20 w-full">
       {/* Top highlight lip catching overhead lamp light */}
-      <div className="h-1.5 w-full bg-gradient-to-b from-[#b47c4c] to-[#8a5a34]" />
+      <div className="h-1.5 w-full bg-linear-to-b from-[#b47c4c] to-oak" />
       {/* Front plank thickness */}
       <div className="wood-plank h-5 w-full shadow-[0_12px_22px_rgba(0,0,0,0.72),inset_0_-2px_4px_rgba(0,0,0,0.5)] sm:h-6" />
     </div>
@@ -167,19 +167,19 @@ export function Bookshelf() {
         {/* Top cornice molding */}
         <div
           aria-hidden="true"
-          className="wood-plank mx-[-6px] h-4 rounded-t-md border-t border-lamp-amber/25 shadow-[0_6px_14px_rgba(0,0,0,0.65)] sm:mx-[-10px] sm:h-5"
+          className="wood-plank -mx-1.5 h-4 rounded-t-md border-t border-lamp-amber/25 shadow-[0_6px_14px_rgba(0,0,0,0.65)] sm:-mx-2.5 sm:h-5"
         />
 
         {/* Wooden bookcase body */}
-        <div className="wood-walnut relative flex flex-1 flex-col rounded-b-md border-x-[12px] border-b-[14px] border-[#331e13] shadow-[0_28px_60px_rgba(0,0,0,0.82),inset_0_0_24px_rgba(0,0,0,0.65)] sm:border-x-[18px] sm:border-b-[18px]">
+        <div className="wood-walnut relative flex flex-1 flex-col rounded-b-md border-x-12 border-b-14 border-[#331e13] shadow-[0_28px_60px_rgba(0,0,0,0.82),inset_0_0_24px_rgba(0,0,0,0.65)] sm:border-x-18 sm:border-b-18">
           {/* Upper decorative shelf */}
-          <div className="wood-recess relative flex h-[22%] min-h-[104px] w-full items-end justify-between px-4 pb-0 shadow-[inset_0_16px_28px_rgba(0,0,0,0.75)] sm:px-10">
+          <div className="wood-recess relative flex h-[22%] min-h-26 w-full items-end justify-between px-4 pb-0 shadow-[inset_0_16px_28px_rgba(0,0,0,0.75)] sm:px-10">
             <PottedPlant />
 
             {/* Subtle brass library nameplate */}
             <div
               aria-hidden="true"
-              className="pointer-events-none mb-4 hidden rounded-sm border border-lamp-amber/40 bg-gradient-to-b from-[#49311a] to-[#2d1c0f] px-4 py-1.5 shadow-[0_4px_10px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,224,170,0.2)] md:block"
+              className="pointer-events-none mb-4 hidden rounded-sm border border-lamp-amber/40 bg-linear-to-b from-[#49311a] to-[#2d1c0f] px-4 py-1.5 shadow-[0_4px_10px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,224,170,0.2)] md:block"
             >
               <span className="font-display text-xs tracking-[0.22em] text-lamp-amber/95 uppercase">
                 {tShelf("ownerPlate")}

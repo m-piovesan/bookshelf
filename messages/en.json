@@ -32,6 +32,9 @@
     "closeLabel": "Close book",
     "leftPageLabel": "Left page",
     "rightPageLabel": "Right page",
+    "prevPageLabel": "Previous pages",
+    "nextPageLabel": "Next pages",
+    "pageOf": "{page} / {total}",
     "openedAnnouncement": "Opened book: {title}",
     "closedAnnouncement": "Returned book to the shelf"
   },

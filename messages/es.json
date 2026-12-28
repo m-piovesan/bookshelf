@@ -32,6 +32,9 @@
     "closeLabel": "Cerrar libro",
     "leftPageLabel": "Página izquierda",
     "rightPageLabel": "Página derecha",
+    "prevPageLabel": "Páginas anteriores",
+    "nextPageLabel": "Páginas siguientes",
+    "pageOf": "{page} / {total}",
     "openedAnnouncement": "Libro abierto: {title}",
     "closedAnnouncement": "Libro devuelto a la estantería"
   },

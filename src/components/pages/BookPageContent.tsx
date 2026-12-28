@@ -3,42 +3,85 @@
 import type { BookId } from "@/data/books";
 import { AboutLeftPage, AboutRightPage } from "./AboutPages";
 import { EducationLeftPage, EducationRightPage } from "./EducationPages";
-import { ExperienceLeftPage, ExperienceRightPage } from "./ExperiencePages";
+import {
+  ExperienceCurrentPage,
+  ExperiencePreviousPage,
+} from "./ExperiencePages";
 import { FunLeftPage, FunRightPage } from "./FunPages";
-import { ProjectsLeftPage, ProjectsRightPage } from "./ProjectsPages";
+import {
+  ProjectsSpreadOneLeft,
+  ProjectsSpreadOneRight,
+  SkillsPageLeft,
+  SkillsPageRight,
+} from "./ProjectsPages";
 
-export function BookLeftPage({
+const SPREAD_COUNTS: Record<BookId, number> = {
+  about: 1,
+  education: 1,
+  experience: 2,
+  projects: 2,
+  fun: 1,
+};
+
+export function getBookSpreadCount(bookId: BookId): number {
+  return SPREAD_COUNTS[bookId];
+}
+
+export function BookSpreadPage({
   bookId,
+  spreadIndex,
+  side,
   titleId,
 }: {
   bookId: BookId;
-  titleId: string;
+  spreadIndex: number;
+  side: "left" | "right";
+  titleId?: string;
 }) {
   switch (bookId) {
     case "about":
-      return <AboutLeftPage titleId={titleId} />;
-    case "education":
-      return <EducationLeftPage titleId={titleId} />;
-    case "experience":
-      return <ExperienceLeftPage titleId={titleId} />;
-    case "projects":
-      return <ProjectsLeftPage titleId={titleId} />;
-    case "fun":
-      return <FunLeftPage titleId={titleId} />;
-  }
-}
+      return side === "left" ? (
+        <AboutLeftPage titleId={titleId} />
+      ) : (
+        <AboutRightPage />
+      );
 
-export function BookRightPage({ bookId }: { bookId: BookId }) {
-  switch (bookId) {
-    case "about":
-      return <AboutRightPage />;
     case "education":
-      return <EducationRightPage />;
+      return side === "left" ? (
+        <EducationLeftPage titleId={titleId} />
+      ) : (
+        <EducationRightPage />
+      );
+
     case "experience":
-      return <ExperienceRightPage />;
+      if (spreadIndex === 0) {
+        return side === "left" ? (
+          <ExperienceCurrentPage titleId={titleId} />
+        ) : (
+          <ExperiencePreviousPage companyKey="mindtech" showChapterEyebrow />
+        );
+      }
+      return side === "left" ? (
+        <ExperiencePreviousPage companyKey="bellosoft" />
+      ) : (
+        <ExperiencePreviousPage companyKey="united" />
+      );
+
     case "projects":
-      return <ProjectsRightPage />;
+      if (spreadIndex === 0) {
+        return side === "left" ? (
+          <ProjectsSpreadOneLeft titleId={titleId} />
+        ) : (
+          <ProjectsSpreadOneRight />
+        );
+      }
+      return side === "left" ? <SkillsPageLeft /> : <SkillsPageRight />;
+
     case "fun":
-      return <FunRightPage />;
+      return side === "left" ? (
+        <FunLeftPage titleId={titleId} />
+      ) : (
+        <FunRightPage />
+      );
   }
 }
